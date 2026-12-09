@@ -14,6 +14,28 @@ Cron runs commands; agentcron runs *understanding*. A line in cron can fetch you
 feed, but agentcron can fetch it and hand you a one-paragraph morning digest. It is the
 glue between "I have data somewhere" and "tell me what matters" — on a schedule, hands-off.
 
+## Demo
+
+```
+$ agentcron run daily-github-digest
+
+[agentcron] daily-github-digest — running
+[agentcron] source: github(niklasmarderx) → 6 repos, 3 pushes today
+[agentcron] llm: claude-opus-5-5 → 312 tokens
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Morning digest — 2026-12-09
+
+Busy day on revscope: merged the Docker quick-start and updated CI config.
+agentcron got its demo section. TypeCraft had no activity.
+
+Nothing urgent — 0 open PRs, 2 open issues (backlog).
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[agentcron] output: console ✓  file: ./digests/2026-12-09.md ✓
+[agentcron] done in 1.4 s
+```
+
 ## Install
 
 ```sh

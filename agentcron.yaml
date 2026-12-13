@@ -1,0 +1,15 @@
+# agentcron jobs
+jobs:
+  - name: daily-github-digest
+    schedule: "7 8 * * *"   # every day at 08:07
+    sources:
+      - type: github
+        user: niklasmarderx
+    prompt: |
+      You are my morning assistant. Summarize the activity across these
+      repositories into a short, friendly digest. Call out repos with open
+      issues and anything pushed recently.
+    outputs:
+      - type: console
+      - type: file
+        path: ./digests/{{date}}.md
